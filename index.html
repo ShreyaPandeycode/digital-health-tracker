@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Health Tracker</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <h1>📱 Digital Health Tracker</h1>
+    <p>Select your profession to start the quiz</p>
+
+    <select id="professionSelect">
+        <option value="">-- Select Profession --</option>
+        <option value="student">Student</option>
+        <option value="workingProfessional">Working Professional</option>
+        <option value="gamer">Gamer / Streamer</option>
+        <option value="freelancer">Freelancer / Content Creator</option>
+        <option value="normalPerson">Normal Person</option>
+    </select>
+
+    <button id="startQuiz">Start Quiz</button>
+
+    <script>
+        document.getElementById('startQuiz').addEventListener('click', () => {
+            const profession = document.getElementById('professionSelect').value;
+            if (!profession) {
+                alert("Please select a profession");
+                return;
+            }
+            localStorage.setItem('selectedProfession', profession);
+            window.location.href = 'quiz.html';
+        });
+    </script>
+</body>
+</html>
